@@ -13,9 +13,9 @@ const SABORES = [
 
 const PRECOS = {
     cento: {
-        30: { frito: 54.90, congelado: 44.90 },
-        60: { frito: 94.90, congelado: 84.90 },
-        90: { frito: 134.90, congelado: 124.90 }
+        100: { frito: 50.00, congelado: 45.00 },
+        200: { frito: 100.00, congelado: 90.00 },
+        300: { frito: 150.00, congelado: 135.00 }
     }
 };
 
@@ -32,7 +32,7 @@ const AVULSO_PRECOS = {
 let appState = {
     currentProductType: 'cento', // 'cento' or 'grande'
     currentPreparo: 'frito',      // 'frito' or 'congelado'
-    centoSize: 60,               // 30, 60, 90
+    centoSize: 100,               // 100, 200, 300
     centoDraftQty: 1,             // Quantity of centos to add
     centoDraft: {},               // Temporary counts for the cento builder: { saborId: count }
     avulsoDraft: {                 // Selected portion size (1, 6, 12) for each flavor in the menu
@@ -118,7 +118,7 @@ function updatePriceBanner() {
     const priceValue = document.getElementById('current-price-value');
     
     // Update package card price tags dynamically
-    [30, 60, 90].forEach(size => {
+    [100, 200, 300].forEach(size => {
         const cardPriceEl = document.getElementById(`price-card-${size}`);
         if (cardPriceEl && PRECOS.cento[size]) {
             const price = PRECOS.cento[size][appState.currentPreparo];
@@ -132,7 +132,7 @@ function updatePriceBanner() {
     prepTitle.textContent = preparoText;
     
     if (appState.currentProductType === 'cento') {
-        const sizeText = appState.centoSize === 30 ? 'Kit 30 Unidades' : (appState.centoSize === 90 ? 'Kit 90 Unidades' : 'Kit 60 Unidades');
+        const sizeText = appState.centoSize === 100 ? '1 Cento (100 un.)' : (appState.centoSize === 300 ? '3 Centos (300 un.)' : '2 Centos (200 un.)');
         categoryTitle.textContent = sizeText;
         const price = PRECOS.cento[appState.centoSize][appState.currentPreparo];
         priceValue.textContent = `R$ ${price.toFixed(2).replace('.', ',')}`;
@@ -486,7 +486,7 @@ function updateCartUI() {
                 
             const centoQty = item.qty || 1;
             const itemTotal = item.price * centoQty;
-            const sizeText = item.centoSize === 30 ? 'Kit 30 Unidades' : (item.centoSize === 90 ? 'Kit 90 Unidades' : 'Kit 60 Unidades');
+            const sizeText = item.centoSize === 100 ? '1 Cento (100 un.)' : (item.centoSize === 300 ? '3 Centos (300 un.)' : '2 Centos (200 un.)');
                 
             itemCard.innerHTML = `
                 <div class="cart-item-header">
@@ -652,7 +652,7 @@ window.sendToWhatsApp = function(phoneNum) {
         const preparoText = item.preparo === 'frito' ? 'Frito' : 'Congelado';
         
         if (item.type === 'cento') {
-            const sizeText = item.centoSize === 30 ? 'Kit 30 Unidades' : (item.centoSize === 90 ? 'Kit 90 Unidades' : 'Kit 60 Unidades');
+            const sizeText = item.centoSize === 100 ? '1 Cento (100 un.)' : (item.centoSize === 300 ? '3 Centos (300 un.)' : '2 Centos (200 un.)');
             const qty = item.qty || 1;
             const itemTotal = item.price * qty;
             
